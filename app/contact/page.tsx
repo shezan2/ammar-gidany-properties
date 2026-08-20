@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import EnquiryForm from "@/components/EnquiryForm";
-import LazyEmbed from "@/components/ui/LazyEmbed";
+import BookingSystem from "@/components/BookingSystem";
 import { site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -100,17 +100,9 @@ export default function ContactPage() {
           <div id="book" className="scroll-mt-28">
             <h2 className="mb-2 font-display text-3xl text-cream">Book a consultation</h2>
             <p className="mb-8 text-sm text-ink-dim">
-              Thirty minutes, in person or by video call — pick a slot that suits you.
+              Around 45 minutes, in person or by video call — pick a slot that suits you.
             </p>
-            <LazyEmbed
-              src={site.calendlyUrl}
-              title="Schedule a private consultation with Ammar"
-              poster="/images/photo-1497366754035-f200968a6e72.jpg"
-              posterAlt="A calm, well-appointed meeting room"
-              badge="Calendar"
-              aspect="aspect-[4/5] sm:aspect-[4/4.4]"
-              allow="fullscreen"
-            />
+            <BookingSystem />
             <p className="mt-4 text-xs text-ink-faint">
               Prefer not to schedule? WhatsApp is always fastest.
             </p>

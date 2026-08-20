@@ -14,7 +14,6 @@ export const site = {
   ceaReg: "CEA Reg. No. R012345A",
   agency: "Elysian Realty Pte Ltd (Estate Agent Licence L3002382K)",
   address: "1 Raffles Place, #40-01, One Raffles Place, Singapore 048616",
-  calendlyUrl: "https://calendly.com/ammar-gidany/private-consultation",
   instagram: "https://instagram.com/ammargidany",
   linkedin: "https://linkedin.com/in/ammargidany",
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
