@@ -151,8 +151,8 @@ export default function BookingSystem() {
           {step === "date" && (
             <motion.div
               key="date"
-              initial={{ x: 18 }}
-              animate={{ x: 0 }}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
             >
               <h3 className="font-display text-2xl text-cream">Choose a day</h3>
@@ -209,8 +209,8 @@ export default function BookingSystem() {
           {step === "time" && selectedDate && (
             <motion.div
               key="time"
-              initial={{ x: 18 }}
-              animate={{ x: 0 }}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
             >
               <h3 className="font-display text-2xl text-cream">Choose a time</h3>
@@ -266,8 +266,8 @@ export default function BookingSystem() {
           {step === "details" && selectedDate && (
             <motion.div
               key="details"
-              initial={{ x: 18 }}
-              animate={{ x: 0 }}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
             >
               <h3 className="font-display text-2xl text-cream">Your details</h3>
@@ -382,8 +382,8 @@ export default function BookingSystem() {
           {step === "done" && confirmed && (
             <motion.div
               key="done"
-              initial={{ y: 14 }}
-              animate={{ y: 0 }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
               className="text-center"
             >

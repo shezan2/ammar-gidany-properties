@@ -95,11 +95,12 @@ export default function PropertyGallery({ images, name }: PropertyGalleryProps) 
             </div>
 
             <div className="relative flex-1 px-4 pb-6 sm:px-16">
-              <AnimatePresence initial={false}>
+              <AnimatePresence mode="wait">
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="relative h-full w-full"
                 >

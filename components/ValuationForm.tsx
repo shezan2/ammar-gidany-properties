@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useLeadSubmit, inputCls, labelCls } from "./useLeadSubmit";
 import Button from "./ui/Button";
 
@@ -146,15 +146,12 @@ export default function ValuationForm() {
         </div>
       </div>
 
-      {/*
-        No `mode="wait"`: with a keyed child it can strand the outgoing step at
-        opacity 0 and never mount the next one, freezing the form. A plain keyed
-        remount is always correct.
-      */}
+      <AnimatePresence mode="wait">
         <motion.div
           key={step}
-          initial={{ x: 28 }}
-          animate={{ x: 0 }}
+          initial={{ opacity: 0, x: 32 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -32 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           {step === 0 && (
@@ -342,6 +339,7 @@ export default function ValuationForm() {
             </div>
           )}
         </motion.div>
+      </AnimatePresence>
 
       {state === "error" && (
         <p className="mt-5 text-sm text-red-400">
