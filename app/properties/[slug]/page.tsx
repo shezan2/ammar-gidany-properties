@@ -88,7 +88,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-canvas/20" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 pt-44 sm:px-8">
-          <Reveal y={20}>
+          <Reveal>
             <div className="flex items-center gap-3">
               <span className="glass rounded-full px-4 py-1.5 text-[0.6rem] uppercase tracking-[0.25em] text-gold">
                 {p.status}

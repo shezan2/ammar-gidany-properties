@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
-import BlurText from "@/components/ui/BlurText";
 import Button from "@/components/ui/Button";
 import MagneticButton from "@/components/ui/MagneticButton";
 import { site, waLink } from "@/lib/site";
@@ -65,11 +64,11 @@ export default function AboutPage() {
             <Reveal>
               <p className="eyebrow mb-6">About Ammar</p>
             </Reveal>
-            <BlurText
-              as="h1"
-              text="Real estate is not about property. It's about people at a turning point."
-              className="font-display text-4xl font-medium leading-[1.12] text-cream sm:text-5xl lg:text-6xl"
-            />
+            <Reveal delay={0.1}>
+              <h1 className="font-display text-4xl font-medium leading-[1.12] text-cream sm:text-5xl lg:text-6xl">
+                Real estate is not about property. It&apos;s about people at a turning point.
+              </h1>
+            </Reveal>
             <Reveal delay={0.4}>
               <div className="mt-9 max-w-xl space-y-6 font-display text-xl leading-[1.65] text-ink-dim sm:text-[1.35rem]">
                 <p>

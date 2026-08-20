@@ -15,7 +15,6 @@ function Line({ text, italic = false }: { text: string; italic?: boolean }) {
     <span className="block overflow-hidden">
       <span
         data-hero-line
-        style={{ transform: "translateY(100%)" }}
         className={`block will-change-transform ${italic ? "italic text-gold-bright" : ""}`}
       >
         {text}
@@ -31,17 +30,19 @@ export default function Hero() {
     const root = rootRef.current;
     if (!root) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root
-        .querySelectorAll<HTMLElement>("[data-hero-line], [data-hero-fade]")
-        .forEach((el) => {
-          el.style.transform = "none";
-          el.style.opacity = "1";
-        });
-      const rule = root.querySelector<HTMLElement>("[data-hero-rule]");
-      if (rule) rule.style.transform = "scaleX(1)";
-      return;
-    }
+    // Markup renders fully visible so a failed or suspended animation can never
+    // leave the hero blank. The hidden start state is applied here, immediately
+    // before animating, and only when we know the animation will run.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    root
+      .querySelectorAll<HTMLElement>("[data-hero-line]")
+      .forEach((el) => (el.style.transform = "translateY(100%)"));
+    root
+      .querySelectorAll<HTMLElement>("[data-hero-fade]")
+      .forEach((el) => (el.style.opacity = "0"));
+    const ruleEl = root.querySelector<HTMLElement>("[data-hero-rule]");
+    if (ruleEl) ruleEl.style.transform = "scaleX(0)";
 
     animate(root.querySelectorAll("[data-hero-line]"), {
       translateY: ["100%", "0%"],
@@ -88,7 +89,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-24 pt-40 sm:px-8 sm:pb-28">
         <p
           data-hero-fade
-          className="eyebrow mb-6 opacity-0"
+          className="eyebrow mb-6"
         >
           Ammar Gidany · Districts 4 · 9 · 10 · 15
         </p>
@@ -101,17 +102,16 @@ export default function Hero() {
 
         <div
           data-hero-rule
-          style={{ transform: "scaleX(0)" }}
           className="hairline-gold mt-9 w-full max-w-md origin-left"
           aria-hidden
         />
 
         <div className="mt-9 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <p data-hero-fade className="max-w-xl text-base leading-relaxed text-ink-dim opacity-0 sm:text-lg">
+          <p data-hero-fade className="max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
             Good Class Bungalows, prime-district residences and seafront penthouses —
             bought and sold with discretion, data and fourteen years of record results.
           </p>
-          <div data-hero-fade className="flex flex-wrap items-center gap-4 opacity-0">
+          <div data-hero-fade className="flex flex-wrap items-center gap-4">
             <MagneticButton>
               <Button href="/properties" size="lg">
                 View the Portfolio
@@ -127,7 +127,7 @@ export default function Hero() {
       {/* Scroll cue */}
       <div
         data-hero-fade
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 opacity-0 lg:flex"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 lg:flex"
         aria-hidden
       >
         <span className="text-[0.58rem] uppercase tracking-[0.35em] text-ink-faint">Scroll</span>

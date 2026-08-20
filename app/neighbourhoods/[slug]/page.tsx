@@ -57,7 +57,7 @@ export default async function NeighbourhoodPage({ params }: PageProps) {
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/45 to-canvas/20" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 pt-44 sm:px-8">
-          <Reveal y={20}>
+          <Reveal>
             <p className="eyebrow mb-4">Neighbourhood Guide · {n.district}</p>
             <h1 className="font-display text-5xl font-medium leading-[1.03] text-cream sm:text-7xl">
               {n.name}

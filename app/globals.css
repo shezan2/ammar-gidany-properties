@@ -278,3 +278,37 @@ input[type="range"]::-moz-range-thumb {
     transition-duration: 0.01ms !important;
   }
 }
+
+/*
+ * Scroll reveals — CSS driven so they can never strand content invisible.
+ *
+ * `.reveal-init` hides the element and simultaneously schedules a fail-safe
+ * that forces it visible after 2.5s. If IntersectionObserver fires first the
+ * element gets `.reveal-in` and plays the proper animation; if the observer
+ * never fires (or JS fails after paint) the fail-safe still reveals it.
+ */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(26px);
+  animation: reveal-failsafe 0.01s linear 2.5s forwards;
+}
+
+.reveal-in {
+  animation: fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-init,
+  .reveal-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

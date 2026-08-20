@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import {
   calcMortgage,
   calcAffordability,
@@ -364,20 +364,18 @@ export default function CalculatorTabs() {
         ))}
       </div>
 
-      <AnimatePresence mode="wait">
+      {/* See ValuationForm: `mode="wait"` strands the outgoing panel at opacity 0. */}
         <motion.div
           key={active}
           role="tabpanel"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -16 }}
+          initial={{ y: 14 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         >
           {active === "mortgage" && <MortgagePanel />}
           {active === "affordability" && <AffordabilityPanel />}
           {active === "stamp-duty" && <StampDutyPanel />}
         </motion.div>
-      </AnimatePresence>
     </div>
   );
 }

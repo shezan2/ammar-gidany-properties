@@ -58,7 +58,21 @@ export default function CountUp({
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    // Fail-safe: if the counter never runs (suspended frame loop, observer that
+    // never fires), snap to the real figure rather than leaving a stat at zero.
+    const failSafe = window.setTimeout(() => {
+      if (!started.current) {
+        started.current = true;
+        el.textContent = format(value);
+        observer.disconnect();
+      }
+    }, 2500);
+
+    return () => {
+      window.clearTimeout(failSafe);
+      observer.disconnect();
+    };
   }, [value, prefix, suffix, decimals, duration]);
 
   return (

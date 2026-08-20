@@ -12,7 +12,10 @@ export const site = {
   whatsapp: "6580448950",
   email: "ammar@ammargidany.sg",
   ceaReg: "CEA Reg. No. R012345A",
-  agency: "Elysian Realty Pte Ltd (Estate Agent Licence L3002382K)",
+  // Licence number is intentionally fictional. Do not substitute a real
+  // agency's CEA licence here — L3002382K, for example, belongs to ERA Realty
+  // Network and must not be shown against a different agency name.
+  agency: "Elysian Realty Pte Ltd (Estate Agent Licence L9000001X)",
   address: "1 Raffles Place, #40-01, One Raffles Place, Singapore 048616",
   instagram: "https://instagram.com/ammargidany",
   linkedin: "https://linkedin.com/in/ammargidany",
