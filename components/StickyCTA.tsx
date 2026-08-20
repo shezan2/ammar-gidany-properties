@@ -10,7 +10,12 @@ export default function StickyCTA() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 480);
+    // Separate show/hide thresholds. With a single cut-off, scrolling around
+    // that exact point makes the pill animate in and out repeatedly.
+    const onScroll = () =>
+      setVisible((wasVisible) =>
+        wasVisible ? window.scrollY > 360 : window.scrollY > 520,
+      );
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

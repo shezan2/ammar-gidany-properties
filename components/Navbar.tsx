@@ -23,7 +23,10 @@ export default function Navbar() {
   const { favorites } = useFavorites();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // Hysteresis so the header background doesn't flicker on and off when the
+    // scroll position sits right on the threshold.
+    const onScroll = () =>
+      setScrolled((was) => (was ? window.scrollY > 12 : window.scrollY > 40));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

@@ -10,9 +10,13 @@ const HEADLINE_1 = "Where Singapore's";
 const HEADLINE_2 = "finest homes";
 const HEADLINE_3 = "change hands.";
 
+// `overflow-hidden` is what masks the slide-up reveal, but at this size
+// Cormorant's descenders (the "g" in "change hands.") fall outside the tight
+// 1.05 line box and get sliced off. The padding gives the descender room inside
+// the clip box; the matching negative margin keeps line spacing identical.
 function Line({ text, italic = false }: { text: string; italic?: boolean }) {
   return (
-    <span className="block overflow-hidden">
+    <span className="block overflow-hidden pb-[0.18em] -mb-[0.18em]">
       <span
         data-hero-line
         style={{ transform: "translateY(100%)" }}
@@ -26,10 +30,15 @@ function Line({ text, italic = false }: { text: string; italic?: boolean }) {
 
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
+  // React runs effects twice in development (Strict Mode) and again on Fast
+  // Refresh. Without this guard anime.js restarts the timeline, so the headline
+  // visibly slides in and then slides in a second time.
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || hasAnimated.current) return;
+    hasAnimated.current = true;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       root
